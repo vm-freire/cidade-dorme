@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sky } from "@/components/ui";
+import { FullscreenButton } from "@/components/Fullscreen";
 import { api, saveToken } from "@/lib/client/useGame";
 
 export default function Home() {
@@ -49,6 +50,7 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <button className="btn btn-gold text-xl py-5" onClick={() => setMode("create")}>✨ Criar sala</button>
             <button className="btn btn-ghost text-xl py-5" onClick={() => setMode("join")}>🚪 Entrar com código</button>
+            <FullscreenButton big />
           </div>
         )}
         {mode !== "menu" && (

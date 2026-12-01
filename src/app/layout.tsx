@@ -8,6 +8,7 @@ const body = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"], 
 export const metadata: Metadata = {
   title: "Cidade Dorme",
   description: "Jogo de cidade dorme para jogar presencialmente, cada um no seu tablet.",
+  appleWebApp: { capable: true, title: "Cidade Dorme", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
@@ -16,6 +17,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   themeColor: "#0b0a1a",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

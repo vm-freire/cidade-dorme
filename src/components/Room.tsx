@@ -5,6 +5,7 @@ import { api, getToken, saveToken, clearToken, useGame } from "@/lib/client/useG
 import type { GameView } from "@/lib/game/engine";
 import { HoldCard, Sky, Timer, Toast, type SkyKind } from "./ui";
 import { Lobby } from "./Lobby";
+import { FullscreenButton } from "./Fullscreen";
 import { Dawn, Day, End, Night, Reveal, VerdictScreen, Vote } from "./Screens";
 
 const PHASE_LABEL: Record<GameView["phase"], string> = {
@@ -66,13 +67,14 @@ function GameScreen({ view, send, serverNow, error }: { view: GameView; send: (o
   return (
     <main className="min-h-dvh">
       <Sky kind={skyFor(view)} />
-      <header className={`sticky top-0 z-40 px-3 py-2 flex items-center gap-3 ${light ? "bg-white/40 text-ink" : "bg-ink/50"} backdrop-blur-md`}>
+      <header className={`sticky top-0 z-40 px-3 py-2 flex items-center gap-3 ${light ? "bg-white/40 text-ink" : "bg-ink/50"} backdrop-blur-md`} style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
         <Link href="/" className="font-display text-lg leading-none">🌙</Link>
         <div className="leading-tight">
           <div className="font-extrabold tracking-widest text-sm">{view.code}</div>
           <div className={`text-xs ${light ? "text-dusk" : "text-mist"}`}>{PHASE_LABEL[view.phase]}{view.round > 0 && view.phase !== "end" ? ` · rodada ${view.round}` : ""}</div>
         </div>
         <div className="flex-1" />
+        <FullscreenButton light={light} />
         {inGame && view.phase !== "end" && (
           <button className={`btn btn-sm relative ${light ? "bg-ink/80 text-white" : "btn-ghost"}`} onClick={() => { setCardOpen(true); setSeen(view.me.inbox.length); localStorage.setItem(seenKey, String(view.me.inbox.length)); }}>
             🃏 Minha carta
