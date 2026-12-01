@@ -68,10 +68,8 @@ export function Reveal({ view, send }: { view: GameView; send: Send }) {
 // ---------------- NOITE ----------------
 export function Night({ view, send }: { view: GameView; send: Send }) {
   const key = `${view.round}-${view.stage}`;
-  const [opened, setOpened] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   useEffect(() => { setEditing(false); }, [key]);
-  const isOpen = opened === key;
   const map = nameMap(view);
   const submitted = view.me.submitted;
   const showForm = !submitted || editing;
@@ -93,13 +91,7 @@ export function Night({ view, send }: { view: GameView; send: Send }) {
       <h2 className="font-display text-3xl sm:text-4xl text-center text-moon rise">{view.stage === 1 ? `Noite ${view.round}` : "A noite continua…"}</h2>
       <p className="text-mist text-center mt-1 mb-6 fade">{view.me.alive ? "A cidade dorme. Todos respondem em silêncio." : "Você é um fantasma 👻"}</p>
 
-      {!isOpen ? (
-        <button className="glass cover-tap w-full max-w-md py-16 flex flex-col items-center gap-3 rise" onClick={() => setOpened(key)}>
-          <span className="text-6xl">🌙</span>
-          <span className="font-bold text-lg">Toque para abrir</span>
-          <span className="text-mist text-sm px-8">Proteja a tela dos vizinhos antes de abrir.</span>
-        </button>
-      ) : (
+      {(
         <div className="glass w-full max-w-xl p-5 pop">
           {showForm ? (
             <ActionForm
@@ -118,8 +110,7 @@ export function Night({ view, send }: { view: GameView; send: Send }) {
               {view.packPicks.length > 0 && <PackPicks view={view} />}
             </div>
           )}
-          <div className="flex justify-between items-center mt-4 text-xs text-mist">
-            <button className="underline" onClick={() => setOpened(null)}>🙈 esconder tela</button>
+          <div className="flex justify-end items-center mt-4 text-xs text-mist">
             <span>{view.nightDone}/{aliveCount} responderam</span>
           </div>
         </div>
